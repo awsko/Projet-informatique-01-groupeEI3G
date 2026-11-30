@@ -1,0 +1,267 @@
+body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #d9efff;
+            background: radial-gradient(circle,rgba(217, 239, 255, 1) 75%, rgba(169, 221, 255, 1) 100%);
+            color: #111;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    /* Arrière-plan nuageux animé */
+        .sky-clouds {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 100px;
+            filter: drop-shadow(0 8px 16px rgba(100, 170, 220, 0.25));
+            animation: moveCloud linear infinite;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: "";
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 180px;
+            height: 55px;
+            top: 10%;
+            left: -220px;
+            animation-duration: 38s;
+            animation-delay: -5s;
+        }
+        .cloud-1::before {
+            width: 85px;
+            height: 85px;
+            top: -40px;
+            left: 25px;
+        }
+        .cloud-1::after {
+            width: 65px;
+            height: 65px;
+            top: -28px;
+            right: 25px;
+        }
+
+        .cloud-2 {
+            width: 130px;
+            height: 40px;
+            top: 28%;
+            left: -180px;
+            opacity: 0.7;
+            transform: scale(0.85);
+            animation-duration: 52s;
+            animation-delay: -22s;
+        }
+        .cloud-2::before {
+            width: 60px;
+            height: 60px;
+            top: -28px;
+            left: 20px;
+        }
+        .cloud-2::after {
+            width: 48px;
+            height: 48px;
+            top: -20px;
+            right: 18px;
+        }
+
+        .cloud-3 {
+            width: 220px;
+            height: 65px;
+            top: 65%;
+            left: -260px;
+            animation-duration: 44s;
+            animation-delay: -14s;
+        }
+        .cloud-3::before {
+            width: 105px;
+            height: 105px;
+            top: -48px;
+            left: 32px;
+        }
+        .cloud-3::after {
+            width: 80px;
+            height: 80px;
+            top: -35px;
+            right: 30px;
+        }
+
+        .cloud-4 {
+            width: 150px;
+            height: 45px;
+            top: 82%;
+            left: -200px;
+            opacity: 0.75;
+            animation-duration: 48s;
+            animation-delay: -32s;
+        }
+        .cloud-4::before {
+            width: 70px;
+            height: 70px;
+            top: -32px;
+            left: 22px;
+        }
+        .cloud-4::after {
+            width: 55px;
+            height: 55px;
+            top: -22px;
+            right: 20px;
+        }
+
+        .cloud-5 {
+            width: 110px;
+            height: 34px;
+            top: 48%;
+            left: -160px;
+            opacity: 0.6;
+            animation-duration: 60s;
+            animation-delay: -10s;
+        }
+        .cloud-5::before {
+            width: 52px;
+            height: 52px;
+            top: -24px;
+            left: 16px;
+        }
+        .cloud-5::after {
+            width: 40px;
+            height: 40px;
+            top: -16px;
+            right: 15px;
+        }
+
+        @keyframes moveCloud {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(100vw + 320px));
+            }
+        }
+        .container {
+            display: flex;
+            width: 85%;
+            max-width: 1000px;
+            height: 550px;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Partie gauche : inscription */
+        .login {
+            width: 40%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login p {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        input {
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 15px;
+            background-color: whitesmoke;
+            box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #111;
+            margin-top: 10px;
+            text-transform: uppercase;
+            transition: all 0.5s ease;
+            
+        }
+        button:hover {
+            letter-spacing: 3px;
+            background-color:#80CAFF ;
+            color: hsl(0, 0%, 100%);
+            box-shadow: rgb(128 202 255) 0px 7px 29px 0px;
+        }
+        button:active {
+            letter-spacing: 3px;
+            background-color: hsl(261deg 80% 48%);
+            color: hsl(0, 0%, 100%);
+            box-shadow: rgb(128 202 255) 0px 0px 0px 0px;
+            transform: translateY(10px);
+            transition: 100ms;
+        }
+
+
+
+        /* Partie droite : présentation */
+        .presentation {
+            width: 60%;
+            background-color: #a9ddff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .presentation h1 {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .presentation p {
+            font-size: 17px;
+        }
+
+        .game-image {
+            font-size: 100px;
+            margin: 20px;
+        }
+
+        .footer {
+            font-size: 12px;
+            color: #555;
+            margin-top: 30px;
+        }
+        .formulaire {
+            background-color: white;
+            padding: 50px;
+            width: 350px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        a {
+            display: block;
+            margin-top: 20px;
+            color: #333;
+        }
+        
