@@ -15,7 +15,7 @@
             border: none;
             border-radius: 50px;
             font-size: 20px;
-            font-family: BlockBlueprint;
+            font-family: monospace;
             font-weight: bold;
             cursor: pointer;
             color: #111;
@@ -45,7 +45,7 @@
             border: none;
             border-radius: 50px;
             font-size: 20px;
-            font-family: BlockBlueprint;
+            font-family: monospace;
             font-weight: bold;
             cursor: pointer;
             color: #111;
@@ -243,7 +243,7 @@
             font-size: 38px;
             margin-bottom: 10px;
             color: #260b3b ;
-            font-family: BlockBlueprint;
+            font-family: monospace;
         }
 
         .login p {
@@ -275,7 +275,7 @@
         .presentation h1 {
             font-size: 60px;
             margin-bottom: 10px;
-            font-family: BlockBlueprint;
+            font-family: monospace;
             letter-spacing: 3px
         }
 
@@ -295,7 +295,7 @@
         .formulaire h1 {
             font-size:50px;
             margin-bottom: 10px;
-            font-family: BlockBlueprint;
+            font-family: monospace;
         }
 
         a {
@@ -316,7 +316,7 @@
         display: flex;
         flex-direction: column;
         align-items: center;  
-        font-family: BlockBlueprint;
+        font-family: monospace;
         letter-spacing: 3px;
         }
          .container2 h1 {
