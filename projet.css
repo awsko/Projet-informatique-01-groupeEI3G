@@ -163,12 +163,7 @@
         
         }
         /* page d'accueil du jeu */
-        .ap {
-            background-image: url("./ap1.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
+        
         .container2 {
         text-align: center;
         display: flex;
