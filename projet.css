@@ -1,14 +1,86 @@
-body {
+        @font-face {
+            font-family: 'BlockBlueprint';
+            src: url('./Blockblueprint-LV7z5.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+        body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #d9efff;
-            background: radial-gradient(circle,rgba(217, 239, 255, 1) 75%, rgba(169, 221, 255, 1) 100%);
-            color: #111;
+            font-family: monospace;
+            background: linear-gradient(135deg, #260b3b, #170523);   
+            color: #F8F0D0;
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+        button {
+            padding: 15px;
+            background-color: whitesmoke;
+            box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-family: BlockBlueprint;
+            font-weight: bold;
+            cursor: pointer;
+            color: #111;
+            margin-top: 10px;
+            text-transform: uppercase;
+            transition: all 0.5s ease;
+            
+        }
+        button:hover {
+            letter-spacing: 3px;
+            background-color: #3E125C ;
+            color: hsl(0, 0%, 100%);
+            box-shadow: rgb(28 10 48) 0px 7px 29px 0px;
+        }
+        button:active {
+            letter-spacing: 3px;
+            background-color: hsl(261deg 80% 48%);
+            color: hsl(0, 0%, 100%);
+            box-shadow: rgb(28 10 48) 0px 0px 0px 0px;
+            transform: translateY(10px);
+            transition: 100ms;
+        }
+        .button2  {
+            padding: 15px;
+            background-color: whitesmoke;
+            box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-family: BlockBlueprint;
+            font-weight: bold;
+            cursor: pointer;
+            color: #111;
+            margin-top: 10px;
+            text-transform: uppercase;
+            transition: all 0.5s ease;
+            
+        }
+        .button2:hover {
+            letter-spacing: 3px;
+            background-color: #3E125C ;
+            color: hsl(0, 0%, 100%);
+            box-shadow: rgb(28 10 48) 0px 7px 29px 0px;
+        }
+        .button2:active {
+            letter-spacing: 3px;
+            background-color: hsl(261deg 80% 48%);
+            color: hsl(0, 0%, 100%);
+            box-shadow: rgb(28 10 48) 0px 0px 0px 0px;
+            transform: translateY(10px);
+            transition: 100ms;
+        }
+
+        p {
+            font-size: 15px;
+            color: #f5eafa;
+            margin-top: 5px;
+        }
+
     /* Arrière-plan nuageux animé */
         .sky-clouds {
             position: fixed;
@@ -156,28 +228,32 @@ body {
             width: 85%;
             max-width: 1000px;
             height: 550px;
-            background-color: white;
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
+
         /* Partie gauche : inscription */
         .login {
+            background-color: #D9C6EA;
             width: 40%;
             padding: 40px;
             display: flex;
             flex-direction: column;
             justify-content: center;
+            text-align: center;
         }
 
         .login h2 {
-            font-size: 28px;
+            font-size: 38px;
             margin-bottom: 10px;
+            color: #260b3b ;
+            font-family: BlockBlueprint;
         }
 
         .login p {
-            color: #777;
+            color: #12021E;
             margin-bottom: 30px;
         }
 
@@ -187,44 +263,13 @@ body {
             border: 1px solid #ccc;
             border-radius: 8px;
             font-size: 14px;
+            color: #7B00FF;
         }
-
-        button {
-            padding: 15px;
-            background-color: whitesmoke;
-            box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
-            border: none;
-            border-radius: 50px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            color: #111;
-            margin-top: 10px;
-            text-transform: uppercase;
-            transition: all 0.5s ease;
-            
-        }
-        button:hover {
-            letter-spacing: 3px;
-            background-color:#80CAFF ;
-            color: hsl(0, 0%, 100%);
-            box-shadow: rgb(128 202 255) 0px 7px 29px 0px;
-        }
-        button:active {
-            letter-spacing: 3px;
-            background-color: hsl(261deg 80% 48%);
-            color: hsl(0, 0%, 100%);
-            box-shadow: rgb(128 202 255) 0px 0px 0px 0px;
-            transform: translateY(10px);
-            transition: 100ms;
-        }
-
-
 
         /* Partie droite : présentation */
         .presentation {
             width: 60%;
-            background-color: #a9ddff;
+            background-color: #3E125C;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -234,12 +279,10 @@ body {
         }
 
         .presentation h1 {
-            font-size: 45px;
+            font-size: 60px;
             margin-bottom: 10px;
-        }
-
-        .presentation p {
-            font-size: 17px;
+            font-family: BlockBlueprint;
+            letter-spacing: 3px
         }
 
         .game-image {
@@ -247,21 +290,48 @@ body {
             margin: 20px;
         }
 
-        .footer {
-            font-size: 12px;
-            color: #555;
-            margin-top: 30px;
-        }
+        /*connexxion*/ 
         .formulaire {
-            background-color: white;
+            background-color: #3E125C;
             padding: 50px;
             width: 350px;
             border-radius: 20px;
             text-align: center;
         }
+        .formulaire h1 {
+            font-size:50px;
+            margin-bottom: 10px;
+            font-family: BlockBlueprint;
+        }
+
         a {
             display: block;
             margin-top: 20px;
-            color: #333;
+            color: #12021E;
+        
         }
+        /* page d'accueil du jeu */
+        .ap {
+            background-image: url("./ap1.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .container2 {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;  
+        font-family: BlockBlueprint;
+        letter-spacing: 3px;
+        }
+         .container2 h1 {
+            font-size: 60px;
+         }
+        .container2 p {
+            font-size: 20px;
+        }
+
+        
+        
         
