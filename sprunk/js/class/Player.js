@@ -36,7 +36,7 @@ class Player {
 			this.velocity.y = 0
 		}
 		// Mise à jour de la position des pieds
-		this.sides.botom = this.position.y + this.height
+		this.sides.bottom = this.position.y + this.height
 	}
 	moveRight(){
 		this.velocity.x = 5
