@@ -55,6 +55,39 @@ const player = new Player({
 	}
 })
 
+// direction envoyée par le Grove Rotary Angle Sensor
+let sensorDirection = "stop"
+
+// connexion au serveur du Raspberry Pi
+const socket = new WebSocket("ws://localhost:8001/ws")
+
+// réception des commandes
+socket.onmessage = (event) => {
+    const data = JSON.parse(event.data)
+
+    // Récupérer la direction du potentiomètre
+    sensorDirection = data.direction
+
+    // Déclencher le saut avec le Grove Button
+    if (data.jump && !player.preventInput && player.velocity.y === 0) {
+        player.velocity.y = -15
+    }
+}
+
+// arrêt des commandes si la connexion est perdue
+socket.onclose = () => {
+    sensorDirection = "stop"
+    console.log("Connexion aux capteurs fermée")
+}
+
+socket.onopen = () => {
+    console.log("Connexion aux capteurs Grove réussie !")
+}
+
+socket.onerror = () => {
+    console.log("Erreur de connexion aux capteurs")
+}
+
 const doors = [
 	new Sprite({
 		position: {
@@ -98,9 +131,24 @@ function animate(){
 	})
 
 
-	player.handleInput(keys)
-	player.draw()
-	player.update()
+	// combiner les commandes du clavier et du potentiomètre
+const gameKeys = {
+    ...keys,
+
+    q: {
+        pressed: sensorDirection === "left" || keys.q.pressed
+    },
+
+    d: {
+        pressed: sensorDirection === "right" || keys.d.pressed
+    }
+}
+
+// Gestion des déplacements et des animations
+player.handleInput(gameKeys)
+
+player.draw()
+player.update()
 
 	c.save()
 	c.globalAlpha = overlay.opacity
