@@ -52,4 +52,5 @@ class Player {
 		if (this.position.y + this.height >= canvas.height) {
 			this.velocity.y = -15
 		}
+	}
 }
