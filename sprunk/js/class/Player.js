@@ -48,7 +48,7 @@ class Player {
 		this.velocity.x = 0
 	}
 	jump(){
-		// si les pieds du perso touvhent le bas du canvas
+		// si les pieds du perso touchent le bas du canvas
 		if (this.position.y + this.height >= canvas.height) {
 			this.velocity.y = -15
 		}
