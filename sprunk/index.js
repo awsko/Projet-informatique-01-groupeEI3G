@@ -27,6 +27,8 @@ const backgroundLevel1 = new Sprite({
 
 const player = new Player()
 
+let sensorDirection = "stop"
+
 const keys= {
 	w: {
 		pressed: false
@@ -44,13 +46,19 @@ function animate(){
 
 	backgroundLevel1.draw()
 
-	player.velocity.x = 0
-	if (keys.d.pressed) player.velocity.x = 5
-	else if (keys.q.pressed) player.velocity.x = -5
-
+	if (sensorDirection === "right"){
+		player.moveRight()
+	} else if (sensorDirection === "left"){
+		player.moveLeft()
+	} else if (keys.d.pressed){
+		player.moveRight()
+	} else if (keys.q.pressed){
+		player.moveLeft()
+	} else {
+		player.stop()
+	}
 	player.draw()
-	player.update()
-	
+	player.update()	
 }
 animate()
 
