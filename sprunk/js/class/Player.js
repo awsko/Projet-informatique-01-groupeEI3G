@@ -24,12 +24,32 @@ class Player {
 
 	}
 	update(){
+		// Déplacement horizontal
 		this.position.x += this.velocity.x	
+		// Déplacement vertical
 		this.position.y += this.velocity.y
-		this.sides.bottom = this.position.y+this.height
-		//above bottom canvas 
-		if (this.sides.bottom + this.velocity.y <canvas.height) {
+		// Application de la gravité
 		this.velocity.y += this.gravity
-      } else this.velocity.y = 0
+		//Vérification du contact avec le sol
+		if (this.position.y + this.height >= canvas.height) {
+			this.position.y = canvas.height - this.height
+			this.velocity.y = 0
+		}
+		// Mise à jour de la position des pieds
+		this.sides.botom = this.position.y + this.height
 	}
+	moveRight(){
+		this.velocity.x = 5
+	}
+	moveLeft(){
+		this.velocity.x = -5
+	}
+	stop(){
+		this.velocity.x = 0
+	}
+	jump(){
+		// si les pieds du perso touvhent le bas du canvas
+		if (this.position.y + this.height >= canvas.height) {
+			this.velocity.y = -15
+		}
 }
